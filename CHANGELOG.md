@@ -4,6 +4,12 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+## [1.0.10] – 2026-12-22
+
+### Fixed
+
+- Sensors for OBIS codes that the meter only delivers after startup (e.g. active power) are now added automatically as soon as the codes arrive; reloading the integration is no longer necessary.
+
 ## [1.0.9] – 2026-11-25
 
 ### Fixed
