@@ -437,3 +437,31 @@ async def test_unreachable_bridge_migrates_and_retries(hass, monkeypatch):
     assert await integration.async_setup_entry(hass, entry)
     assert [d.id for d in _devices(hass, entry)] == [device.id]
     await integration.async_unload_entry(hass, entry)
+
+
+async def test_obis_sensors_are_added_when_codes_arrive_after_setup(hass, entry, coordinator):
+    power_codes = ["0100100700ff", "0100240700ff", "0100380700ff", "01004c0700ff"]
+    coordinator.data = {OBIS_DATA_KEY: {}, NODES_KEY: {}, METRICS_KEY: {}}
+    hass.data[DOMAIN] = {entry.entry_id: coordinator}
+    added = []
+    await sensor.async_setup_entry(hass, entry, added.extend)
+    initial = len(added)
+
+    def obis_keys(entities):
+        return [e.entity_description.tag.key for e in entities if e.entity_description.tag.section == OBIS_DATA_KEY]
+
+    coordinator.async_set_updated_data({OBIS_DATA_KEY: {}, NODES_KEY: {}, METRICS_KEY: {}})
+    assert len(added) == initial
+
+    data = {OBIS_DATA_KEY: {code: object() for code in power_codes}, NODES_KEY: {}, METRICS_KEY: {}}
+    coordinator.async_set_updated_data(data)
+    coordinator.async_set_updated_data(data)
+    assert set(power_codes) <= set(obis_keys(added))
+    keys = [e.entity_description.key for e in added]
+    assert len(keys) == len(set(keys))
+
+    await entry._async_process_on_unload(hass)
+    count = len(added)
+    data[OBIS_DATA_KEY]["0100200700ff"] = object()
+    coordinator.async_set_updated_data(data)
+    assert len(added) == count

@@ -5,7 +5,7 @@ import logging
 from homeassistant.components.sensor import SensorEntity, SensorEntityDescription
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.typing import StateType
 from homeassistant.util import slugify
 
@@ -25,6 +25,7 @@ _LOGGER = logging.getLogger(__name__)
 async def async_setup_entry(hass: HomeAssistant, config_entry: ConfigEntry, async_add_entities):
     coordinator = hass.data[DOMAIN][config_entry.entry_id]
     entities = []
+    added_keys = set()
     obis_values = coordinator.data.get(OBIS_DATA_KEY, {}) if coordinator.data else {}
 
     available_sensors = list(obis_values.keys()) if obis_values else None
@@ -57,9 +58,32 @@ async def async_setup_entry(hass: HomeAssistant, config_entry: ConfigEntry, asyn
             should_add = any(sensor_key in available_sensors for sensor_key in keys_to_check)
 
         if should_add:
+            added_keys.add(description.key)
             entities.append(PulseBridgeSensor(coordinator, description))
 
     async_add_entities(entities)
+
+    @callback
+    def async_add_new_obis_sensors():
+        """Add sensors for OBIS codes that the meter starts to deliver after the setup."""
+        current_obis = coordinator.data.get(OBIS_DATA_KEY) if coordinator.data else None
+        if not current_obis:
+            return
+
+        new_entities = []
+        for description in SENSOR_TYPES:
+            tag = description.tag
+            if tag is None or tag.section != OBIS_DATA_KEY or description.key in added_keys:
+                continue
+            if any(obis_key in current_obis for obis_key in (tag.key, *(tag.aliases or ()))):
+                added_keys.add(description.key)
+                new_entities.append(PulseBridgeSensor(coordinator, description))
+
+        if new_entities:
+            _LOGGER.info(f"new obis codes found after setup: {[entity.entity_description.key for entity in new_entities]}")
+            async_add_entities(new_entities)
+
+    config_entry.async_on_unload(coordinator.async_add_listener(async_add_new_obis_sensors))
 
 
 class PulseBridgeSensor(PulseBridgeEntity, SensorEntity):
