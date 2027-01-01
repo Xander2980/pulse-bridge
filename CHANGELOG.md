@@ -4,6 +4,12 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+## [1.0.11] – 2027-01-01
+
+### Changed
+
+- Documentation: README with screenshots, requirements, troubleshooting and tests. No code changes.
+
 ## [1.0.10] – 2026-12-22
 
 ### Fixed
