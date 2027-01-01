@@ -31,6 +31,12 @@ Local Home Assistant integration for the **Tibber Pulse IR** and its **Pulse Bri
 
 ![Diagnostic values](images/ha-diagnostics.png)
 
+## Requirements
+
+- Home Assistant 2026.9.0 or newer
+- [HACS](https://hacs.xyz) (or manual installation)
+- Tibber Pulse IR with Pulse Bridge (see below)
+
 ## Supported hardware
 
 - **Tibber Pulse IR** reading head **with Pulse Bridge** (the extra device that is plugged into a power outlet).
@@ -103,3 +109,8 @@ Apache License 2.0 – see [LICENSE](LICENSE) and [NOTICE](NOTICE).
 ## Support
 
 [![Support me on Ko-fi](https://img.shields.io/badge/Ko--fi-Support_me-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/xander29)
+
+## Tests
+
+    pip install -r requirements_dev.txt
+    pytest -q
