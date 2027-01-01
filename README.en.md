@@ -68,6 +68,10 @@ If you want to switch, add Pulse Bridge for Tibber, check the new entities and t
 
    All options are explained in the [configuration guide](docs/configuration.md).
 
+## Troubleshooting
+
+Common problems, debug logging and questions: [Troubleshooting & FAQ](docs/troubleshooting.md). Check the [preparation](docs/preparation.md) first: the web frontend of the bridge must be enabled permanently.
+
 ## Documentation
 
 | Document | Content |

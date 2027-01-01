@@ -68,6 +68,10 @@ Zum Umstieg Pulse Bridge for Tibber hinzufügen, die neuen Entitäten prüfen un
 
    Alle Optionen erklärt die [Konfigurationsanleitung](docs/configuration.md).
 
+## Fehlerhilfe
+
+Häufige Probleme, Debug-Log und Fragen: [Troubleshooting & FAQ](docs/troubleshooting.md) (englisch). Zuerst die [Vorbereitung](docs/preparation.md) prüfen: Das Web-Frontend der Bridge muss dauerhaft aktiv sein.
+
 ## Dokumentation (englisch)
 
 | Dokument | Inhalt |
