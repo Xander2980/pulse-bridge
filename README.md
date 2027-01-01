@@ -1,4 +1,4 @@
-# <sub><img src="custom_components/pulse_bridge/brand/icon48.png" alt="" style="align:bottom;"></sub> Pulse Bridge for Tibber
+# <sub><img src="images/icon48.png" alt="" style="align:bottom;"></sub> Pulse Bridge for Tibber
 
 Language / Sprache: [English](README.en.md) | [Deutsch](README.md)
 

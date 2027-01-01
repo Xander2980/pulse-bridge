@@ -4,6 +4,12 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+## [1.0.12] – 2027-01-01
+
+### Fixed
+
+- Removed `icon48.png` from the `brand/` folder (not an allowed brand image). No code changes.
+
 ## [1.0.11] – 2027-01-01
 
 ### Changed
