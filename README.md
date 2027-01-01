@@ -25,6 +25,12 @@ Lokale Home-Assistant-Integration für den **Tibber Pulse IR** und seine **Pulse
 
 [![Unterstütze mich auf Ko-fi](https://img.shields.io/badge/Ko--fi-Unterst%C3%BCtze_mich-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/xander29)
 
+## Bilder
+
+![Geräteseite in Home Assistant](images/ha-device.png)
+
+![Diagnosewerte](images/ha-diagnostics.png)
+
 ## Unterstützte Hardware
 
 - **Tibber Pulse IR** Lesekopf **mit Pulse Bridge** (das Zusatzgerät in der Steckdose).

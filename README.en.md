@@ -25,6 +25,12 @@ Local Home Assistant integration for the **Tibber Pulse IR** and its **Pulse Bri
 
 [![Support me on Ko-fi](https://img.shields.io/badge/Ko--fi-Support_me-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/xander29)
 
+## Screenshots
+
+![Device page in Home Assistant](images/ha-device.png)
+
+![Diagnostic values](images/ha-diagnostics.png)
+
 ## Supported hardware
 
 - **Tibber Pulse IR** reading head **with Pulse Bridge** (the extra device that is plugged into a power outlet).
